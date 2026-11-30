@@ -1,0 +1,88 @@
+/* SPDX-License-Identifier: MIT */
+#pragma once
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/modifiers.h>
+
+/ {
+    behaviors {
+        qwerty_only: qwerty_only {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            toggle-mode = "on";
+            display-name = "Select QWERTY (firmware only)";
+        };
+
+        colemak_only: colemak_only {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            toggle-mode = "off";
+            display-name = "Select Colemak (firmware only)";
+        };
+
+        gui_language_space: gui_language_space {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp SPACE>, <&language_both>;
+            mods = <(MOD_LGUI | MOD_RGUI)>;
+            keep-mods = <(MOD_LGUI | MOD_RGUI)>;
+            display-name = "GUI+Space language switch";
+        };
+
+        language_space: language_space {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&gui_language_space>, <&kp SPACE>;
+            /* Ctrl/Alt/Shift+GUI+Space retain their ordinary host meaning. */
+            mods = <(MOD_LCTL | MOD_RCTL | MOD_LALT | MOD_RALT | MOD_LSFT | MOD_RSFT)>;
+            keep-mods = <(MOD_LCTL | MOD_RCTL | MOD_LALT | MOD_RALT | MOD_LSFT | MOD_RSFT)>;
+            display-name = "Space / language gesture";
+        };
+
+        mac_edit: mac_edit {
+            compatible = "personal,behavior-edit-mode-toggle";
+            #binding-cells = <0>;
+            display-name = "Toggle Mac editing shortcuts";
+        };
+
+        edit_undo: edit_undo {
+            compatible = "personal,behavior-edit-shortcut";
+            #binding-cells = <0>;
+            keycode = <Z>;
+            display-name = "Undo (Ctrl/Cmd+Z)";
+        };
+
+        edit_cut: edit_cut {
+            compatible = "personal,behavior-edit-shortcut";
+            #binding-cells = <0>;
+            keycode = <X>;
+            display-name = "Cut (Ctrl/Cmd+X)";
+        };
+
+        edit_copy: edit_copy {
+            compatible = "personal,behavior-edit-shortcut";
+            #binding-cells = <0>;
+            keycode = <C>;
+            display-name = "Copy (Ctrl/Cmd+C)";
+        };
+
+        edit_paste: edit_paste {
+            compatible = "personal,behavior-edit-shortcut";
+            #binding-cells = <0>;
+            keycode = <V>;
+            display-name = "Paste (Ctrl/Cmd+V)";
+        };
+    };
+
+    macros {
+        language_both: language_both {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <20>;
+            bindings = <&tog 1 &kp LG(SPACE)>;
+            display-name = "Toggle typing layout and OS language";
+        };
+    };
+};

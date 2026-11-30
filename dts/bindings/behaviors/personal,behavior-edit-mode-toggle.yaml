@@ -1,0 +1,3 @@
+description: Toggle Control or Command for the dedicated editing shortcuts
+compatible: "personal,behavior-edit-mode-toggle"
+include: zero_param.yaml

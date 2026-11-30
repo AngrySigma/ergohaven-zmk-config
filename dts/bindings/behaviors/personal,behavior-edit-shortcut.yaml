@@ -1,0 +1,7 @@
+description: An editing shortcut using Control or Command according to the editing mode
+compatible: "personal,behavior-edit-shortcut"
+include: zero_param.yaml
+properties:
+  keycode:
+    type: int
+    required: true

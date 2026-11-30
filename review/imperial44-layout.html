@@ -1,0 +1,217 @@
+<div id="imperial44-review">
+  <style>
+    #imperial44-review { display: grid; gap: calc(var(--font-size-base) * 1); }
+    #imperial44-review .kb-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--font-size-base) * .75); }
+    #imperial44-review .kb-halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--font-size-base) * .5); }
+    #imperial44-review .kb-half { min-width: 0; }
+    #imperial44-review .kb-diagram { display: block; width: 100%; overflow: visible; }
+    #imperial44-review .kb-key { fill: var(--muted); stroke: var(--border); stroke-width: 1; }
+    #imperial44-review .kb-key.inherited { fill: color-mix(in srgb, var(--muted) 45%, var(--background)); }
+    #imperial44-review .kb-key.changed { fill: color-mix(in srgb, var(--viz-series-1) 18%, var(--background)); }
+    #imperial44-review .kb-key.selected { stroke: var(--ring); stroke-width: 2; }
+    #imperial44-review .kb-label { fill: var(--foreground); pointer-events: none; text-anchor: middle; dominant-baseline: middle; }
+    #imperial44-review .kb-detail { overflow-wrap: anywhere; }
+    #imperial44-review .kb-legend { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--font-size-base) * .75); }
+    #imperial44-review .kb-swatch { display: inline-block; width: 12px; height: 12px; vertical-align: middle; background: color-mix(in srgb, var(--viz-series-1) 18%, var(--background)); }
+    @media (max-width: 640px) { #imperial44-review .kb-halves { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <div class="kb-heading">
+    <h3>Imperial44 layout review</h3>
+    <span class="text-small text-muted">Preview · 7 layers · 44 keys</span>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">Layer
+      <select class="form-select" id="i44-layer">
+        <option value="0">0 · Colemak-DH</option>
+        <option value="1">1 · QWERTY</option>
+        <option value="2" selected>2 · Numbers &amp; symbols</option>
+        <option value="3">3 · Navigation &amp; editing</option>
+        <option value="4">4 · System</option>
+        <option value="5">5 · Gaming</option>
+        <option value="6">6 · Gaming numbers</option>
+      </select>
+    </label>
+    <label class="form-label">Typing layer underneath
+      <select class="form-select" id="i44-base">
+        <option value="0">Colemak-DH</option>
+        <option value="1">QWERTY</option>
+      </select>
+    </label>
+    <label class="form-label">Dedicated editing shortcuts
+      <select class="form-select" id="i44-host">
+        <option value="pc">Windows / Linux · Ctrl</option>
+        <option value="mac">macOS · Command</option>
+      </select>
+    </label>
+    <label class="form-check">
+      <input class="form-check-input" id="i44-current" type="checkbox">
+      <span class="form-check-label">Compare original firmware bindings</span>
+    </label>
+  </div>
+  <div class="kb-halves">
+    <section class="kb-half"><span class="text-small text-muted">Left half</span><svg class="kb-diagram" id="i44-left" role="img" aria-label="Left half of the Imperial44 keyboard"></svg></section>
+    <section class="kb-half"><span class="text-small text-muted">Right half</span><svg class="kb-diagram" id="i44-right" role="img" aria-label="Right half of the Imperial44 keyboard"></svg></section>
+  </div>
+  <div class="kb-legend text-small">
+    <span><span class="kb-swatch" aria-hidden="true"></span> Edited binding</span>
+    <span>Faded keys inherit their binding</span>
+    <span>Hold = momentary layer · Tgl = latched layer</span>
+  </div>
+  <label class="form-label">Inspect a physical key
+    <select class="form-select" id="i44-key"></select>
+  </label>
+  <div class="kb-detail" aria-live="polite">
+    <div id="i44-detail"></div>
+    <code class="text-small" id="i44-binding"></code>
+  </div>
+  <script type="application/json" id="i44-data">{"status": "Approved layout compiled on 2026-11-30; basic typing confirmed by the owner", "geometry": [{"row": 0, "col": 0, "x": 0, "y": 0.375}, {"row": 0, "col": 1, "x": 1, "y": 0.375}, {"row": 0, "col": 2, "x": 2, "y": 0.125}, {"row": 0, "col": 3, "x": 3, "y": 0}, {"row": 0, "col": 4, "x": 4, "y": 0.125}, {"row": 0, "col": 5, "x": 5, "y": 0.25}, {"row": 0, "col": 9, "x": 9.3, "y": 0.25}, {"row": 0, "col": 10, "x": 10.3, "y": 0.125}, {"row": 0, "col": 11, "x": 11.3, "y": 0}, {"row": 0, "col": 12, "x": 12.3, "y": 0.125}, {"row": 0, "col": 13, "x": 13.3, "y": 0.375}, {"row": 0, "col": 14, "x": 14.3, "y": 0.375}, {"row": 1, "col": 0, "x": 0, "y": 1.375}, {"row": 1, "col": 1, "x": 1, "y": 1.375}, {"row": 1, "col": 2, "x": 2, "y": 1.125}, {"row": 1, "col": 3, "x": 3, "y": 1}, {"row": 1, "col": 4, "x": 4, "y": 1.125}, {"row": 1, "col": 5, "x": 5, "y": 1.25}, {"row": 1, "col": 9, "x": 9.3, "y": 1.25}, {"row": 1, "col": 10, "x": 10.3, "y": 1.125}, {"row": 1, "col": 11, "x": 11.3, "y": 1}, {"row": 1, "col": 12, "x": 12.3, "y": 1.125}, {"row": 1, "col": 13, "x": 13.3, "y": 1.375}, {"row": 1, "col": 14, "x": 14.3, "y": 1.375}, {"row": 2, "col": 0, "x": 0, "y": 2.375}, {"row": 2, "col": 1, "x": 1, "y": 2.375}, {"row": 2, "col": 2, "x": 2, "y": 2.125}, {"row": 2, "col": 3, "x": 3, "y": 2}, {"row": 2, "col": 4, "x": 4, "y": 2.125}, {"row": 2, "col": 5, "x": 5, "y": 2.25}, {"row": 2, "col": 6, "x": 6, "y": 2.25}, {"row": 2, "col": 8, "x": 8.3, "y": 2.25}, {"row": 2, "col": 9, "x": 9.3, "y": 2.25}, {"row": 2, "col": 10, "x": 10.3, "y": 2.125}, {"row": 2, "col": 11, "x": 11.3, "y": 2}, {"row": 2, "col": 12, "x": 12.3, "y": 2.125}, {"row": 2, "col": 13, "x": 13.3, "y": 2.375}, {"row": 2, "col": 14, "x": 14.3, "y": 2.375}, {"row": 3, "col": 4, "x": 4.3, "y": 3.1, "r": 20}, {"row": 3, "col": 5, "x": 5.3, "y": 3.3, "r": 20}, {"row": 3, "col": 6, "x": 6.3, "y": 3.5, "r": 20}, {"row": 3, "col": 8, "x": 8, "y": 3.85, "r": -20}, {"row": 3, "col": 9, "x": 9, "y": 3.65, "r": -20}, {"row": 3, "col": 10, "x": 10, "y": 3.45, "r": -20}], "current": [{"id": 0, "name": "base", "bindings": ["&kp ESC", "&kp Q", "&kp W", "&kp E", "&kp R", "&kp T", "&kp Y", "&kp U", "&kp I", "&kp O", "&kp P", "&kp LEFT_CONTROL", "&kp TAB", "&kp A", "&kp S", "&kp D", "&kp F", "&kp G", "&kp H", "&kp J", "&kp K", "&kp L", "&kp SEMI", "&kp SQT", "&kp LEFT_WIN", "&kp Z", "&kp X", "&kp C", "&kp V", "&kp B", "&kp LBKT", "&kp RBKT", "&kp N", "&kp M", "&kp COMMA", "&kp DOT", "&kp FSLH", "&kp ENTER", "&kp LEFT_SHIFT", "&mo 1", "&kp SPACE", "&kp BACKSPACE", "&mo 2", "&kp LALT"]}, {"id": 1, "name": "math", "bindings": ["&kp GRAVE", "&kp N1", "&kp N2", "&kp N3", "&kp N4", "&kp N5", "&kp N6", "&kp N7", "&kp N8", "&kp N9", "&kp N0", "&trans", "&trans", "&kp EXCL", "&kp EQUAL", "&kp CARET", "&kp STAR", "&kp PLUS", "&trans", "&kp LEFT_PARENTHESIS", "&kp LEFT_BRACKET", "&kp LEFT_BRACE", "&kp LESS_THAN", "&trans", "&trans", "&trans", "&mt LEFT_CONTROL DOT", "&mt LEFT_ALT BACKSLASH", "&kp KP_SLASH", "&kp MINUS", "&kp UNDER", "&trans", "&trans", "&kp RIGHT_PARENTHESIS", "&kp RIGHT_BRACKET", "&kp RIGHT_BRACE", "&kp GREATER_THAN", "&trans", "&trans", "&trans", "&trans", "&trans", "&mo 3", "&trans"]}, {"id": 2, "name": "nav", "bindings": ["&trans", "&kp LC(LEFT_ARROW)", "&kp PAGE_DOWN", "&kp PAGE_UP", "&kp LC(RIGHT_ARROW)", "&trans", "&trans", "&msc SCRL_LEFT", "&msc SCRL_UP", "&msc SCRL_DOWN", "&msc SCRL_RIGHT", "&mkp MB5", "&trans", "&kp LEFT_ARROW", "&kp DOWN", "&kp UP", "&kp RIGHT_ARROW", "&trans", "&kp PRINTSCREEN", "&mmv MOVE_LEFT", "&mmv MOVE_UP", "&mmv MOVE_DOWN", "&mmv MOVE_RIGHT", "&mkp MB4", "&trans", "&kp LC(Z)", "&kp LC(X)", "&kp C", "&kp C_AC_PASTE", "&trans", "&kp CAPS", "&kp DELETE", "&trans", "&trans", "&kp LEFT_BRACKET", "&kp RIGHT_BRACKET", "&trans", "&trans", "&mkp MB2", "&mo 3", "&mkp MB1", "&trans", "&trans", "&trans"]}, {"id": 3, "name": "adj", "bindings": ["&bootloader", "&kp F1", "&kp F2", "&kp F3", "&kp F4", "&trans", "&bt BT_SEL 0", "&bt BT_SEL 1", "&bt BT_SEL 2", "&bt BT_SEL 3", "&bt BT_SEL 4", "&bt BT_CLR", "&trans", "&kp F5", "&kp F6", "&kp F7", "&kp F8", "&trans", "&out OUT_BLE", "&kp C_VOL_DN", "&kp C_MUTE", "&kp C_VOL_UP", "&trans", "&studio_unlock", "&trans", "&kp F9", "&kp F10", "&kp F11", "&kp F12", "&trans", "&trans", "&trans", "&out OUT_USB", "&kp C_PREV", "&kp C_PLAY_PAUSE", "&kp C_NEXT", "&trans", "&tog 4", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans"]}, {"id": 4, "name": "game", "bindings": ["&kp ESC", "&kp T", "&kp Q", "&kp W", "&kp E", "&kp R", "&kp Y", "&kp U", "&kp I", "&kp O", "&kp P", "&trans", "&kp TAB", "&kp G", "&kp A", "&kp S", "&kp D", "&kp F", "&kp H", "&kp J", "&kp K", "&kp L", "&trans", "&trans", "&kp LALT", "&kp B", "&kp Z", "&kp X", "&kp C", "&kp V", "&mo 5", "&trans", "&kp N", "&kp M", "&trans", "&trans", "&trans", "&tog 4", "&kp LCTRL", "&kp LSHFT", "&kp SPACE", "&trans", "&trans", "&trans"]}, {"id": 5, "name": "game_num", "bindings": ["&trans", "&kp N1", "&kp N2", "&kp N3", "&kp N4", "&kp N5", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&kp N6", "&kp N7", "&kp N8", "&kp N9", "&kp N0", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans"]}], "draft": [{"name": "Colemak-DH", "bindings": ["&kp ESC", "&kp Q", "&kp W", "&kp F", "&kp P", "&kp B", "&kp J", "&kp L", "&kp U", "&kp Y", "&kp SEMI", "&kp LEFT_CONTROL", "&kp TAB", "&kp A", "&kp R", "&kp S", "&kp T", "&kp G", "&kp M", "&kp N", "&kp E", "&kp I", "&kp O", "&kp SQT", "&kp LEFT_WIN", "&kp Z", "&kp X", "&kp C", "&kp D", "&kp V", "&kp LBKT", "&kp RBKT", "&kp K", "&kp H", "&kp COMMA", "&kp DOT", "&kp FSLH", "&kp ENTER", "&kp LEFT_SHIFT", "&mo 2", "&kp SPACE", "&kp BACKSPACE", "&mo 3", "&kp LALT"], "id": 0}, {"name": "QWERTY", "bindings": ["&kp ESC", "&kp Q", "&kp W", "&kp E", "&kp R", "&kp T", "&kp Y", "&kp U", "&kp I", "&kp O", "&kp P", "&kp LEFT_CONTROL", "&kp TAB", "&kp A", "&kp S", "&kp D", "&kp F", "&kp G", "&kp H", "&kp J", "&kp K", "&kp L", "&kp SEMI", "&kp SQT", "&kp LEFT_WIN", "&kp Z", "&kp X", "&kp C", "&kp V", "&kp B", "&kp LBKT", "&kp RBKT", "&kp N", "&kp M", "&kp COMMA", "&kp DOT", "&kp FSLH", "&kp ENTER", "&kp LEFT_SHIFT", "&mo 2", "&kp SPACE", "&kp BACKSPACE", "&mo 3", "&kp LALT"], "id": 1}, {"name": "Numbers & symbols", "bindings": ["&kp GRAVE", "&kp N1", "&kp N2", "&kp N3", "&kp N4", "&kp N5", "&kp N6", "&kp N7", "&kp N8", "&kp N9", "&kp N0", "&trans", "&trans", "&kp EXCL", "&kp EQUAL", "&kp CARET", "&kp STAR", "&kp PLUS", "&trans", "&kp LEFT_PARENTHESIS", "&kp LEFT_BRACKET", "&kp LEFT_BRACE", "&kp LESS_THAN", "&trans", "&kp LEFT_CONTROL", "&trans", "&trans", "&mt LEFT_ALT BACKSLASH", "&kp KP_SLASH", "&kp MINUS", "&kp UNDER", "&trans", "&trans", "&kp RIGHT_PARENTHESIS", "&kp RIGHT_BRACKET", "&kp RIGHT_BRACE", "&kp GREATER_THAN", "&trans", "&trans", "&trans", "&trans", "&trans", "&mo 4", "&trans"], "id": 2}, {"name": "Navigation & editing", "bindings": ["&trans", "&kp LC(LEFT_ARROW)", "&kp PAGE_DOWN", "&kp PAGE_UP", "&kp LC(RIGHT_ARROW)", "&trans", "&trans", "&msc SCRL_LEFT", "&msc SCRL_UP", "&msc SCRL_DOWN", "&msc SCRL_RIGHT", "&mkp MB5", "&trans", "&kp LEFT_ARROW", "&kp DOWN", "&kp UP", "&kp RIGHT_ARROW", "&trans", "&kp PRINTSCREEN", "&mmv MOVE_LEFT", "&mmv MOVE_UP", "&mmv MOVE_DOWN", "&mmv MOVE_RIGHT", "&mkp MB4", "&trans", "@edit:undo", "@edit:cut", "@edit:copy", "@edit:paste", "&trans", "&kp CAPS", "&kp DELETE", "&trans", "&trans", "&kp LEFT_BRACKET", "&kp RIGHT_BRACKET", "&trans", "&trans", "&mkp MB2", "&mo 4", "&mkp MB1", "&trans", "&trans", "&trans"], "id": 3}, {"name": "System", "bindings": ["&bootloader", "&kp F1", "&kp F2", "&kp F3", "&kp F4", "&trans", "&bt BT_SEL 0", "&bt BT_SEL 1", "&bt BT_SEL 2", "&bt BT_SEL 3", "&bt BT_SEL 4", "&bt BT_CLR", "@mac-edit", "&kp F5", "&kp F6", "&kp F7", "&kp F8", "@qwerty", "&out OUT_BLE", "&kp C_VOL_DN", "&kp C_MUTE", "&kp C_VOL_UP", "&trans", "&studio_unlock", "@language", "&kp F9", "&kp F10", "&kp F11", "&kp F12", "@colemak", "&trans", "&trans", "&out OUT_USB", "&kp C_PREV", "&kp C_PLAY_PAUSE", "&kp C_NEXT", "&trans", "&tog 5", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans"], "id": 4}, {"name": "Gaming", "bindings": ["&kp ESC", "&kp T", "&kp Q", "&kp W", "&kp E", "&kp R", "&kp Y", "&kp U", "&kp I", "&kp O", "&kp P", "&trans", "&kp TAB", "&kp G", "&kp A", "&kp S", "&kp D", "&kp F", "&kp H", "&kp J", "&kp K", "&kp L", "&trans", "&trans", "&kp LALT", "&kp B", "&kp Z", "&kp X", "&kp C", "&kp V", "&mo 6", "&trans", "&kp N", "&kp M", "&trans", "&trans", "&trans", "&tog 5", "&kp LCTRL", "&kp LSHFT", "&kp SPACE", "&trans", "&trans", "&trans"], "id": 5}, {"name": "Gaming numbers", "bindings": ["&trans", "&kp N1", "&kp N2", "&kp N3", "&kp N4", "&kp N5", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&kp N6", "&kp N7", "&kp N8", "&kp N9", "&kp N0", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&trans", "&kp ENTER", "&trans", "&trans", "&trans"], "id": 6}], "currentForDraft": [0, 0, 1, 2, 3, 4, 5], "notes": {"colemak": "Approved Colemak-DH Matrix letters with the existing custom outer and thumb keys.", "modeControls": "System layer 4: Mac edit at left outer middle, Lang at left outer bottom, QW at left inner middle, CMK at left inner bottom (the Colemak V position). QW/CMK select firmware only; Lang changes firmware and sends GUI+Space.", "languageGesture": "GUI+Space invokes the same combined action as the System language key. Additional Ctrl/Alt/Shift modifiers retain their ordinary host meaning.", "macEditing": "Mac editing mode changes only the dedicated editing row; plain Ctrl stays Ctrl. It resets to Control mode after reboot.", "host": "Typing labels assume the host English layout is ordinary QWERTY. The language action assumes two sources and sends GUI+Space, as configured on your Windows/Mac hosts; Linux shortcut must match.", "transparency": "Blank or inherited positions fall through to the selected typing layer, or Gaming when viewing Gaming numbers."}}</script>
+  <script>
+  (() => {
+    const root = document.getElementById('imperial44-review');
+    const data = JSON.parse(root.querySelector('#i44-data').textContent);
+    const controls = Object.fromEntries(['layer','base','host','current','key'].map(k => [k, root.querySelector('#i44-'+k)]));
+    const saved = window.openai?.widgetState;
+    const initial = saved?.modelContent || saved || {};
+    const state = {
+      layer: Number.isInteger(initial.layer) && initial.layer >= 0 && initial.layer < 7 ? initial.layer : 2,
+      base: initial.base === 1 ? 1 : 0,
+      host: initial.host === 'mac' ? 'mac' : 'pc',
+      current: initial.current === true,
+      key: Number.isInteger(initial.key) && initial.key >= 0 && initial.key < 44 ? initial.key : 24
+    };
+    const words = {
+      ESC:['Esc'], TAB:['Tab'], LEFT_CONTROL:['Ctrl'], LCTRL:['Ctrl'], LEFT_WIN:['Cmd','Win'],
+      LEFT_SHIFT:['Shift'], LSHFT:['Shift'], LALT:['Alt'], LEFT_ALT:['Alt'], SPACE:['Space'],
+      BACKSPACE:['Bksp'], ENTER:['Enter'], SEMI:[';'], SQT:["'"], COMMA:[','], DOT:['.'], FSLH:['/'],
+      LBKT:['['], RBKT:[']'], GRAVE:['`'], EXCL:['!'], EQUAL:['='], CARET:['^'], STAR:['*'], PLUS:['+'],
+      LEFT_PARENTHESIS:['('], RIGHT_PARENTHESIS:[')'], LEFT_BRACKET:['['], RIGHT_BRACKET:[']'],
+      LEFT_BRACE:['{'], RIGHT_BRACE:['}'], LESS_THAN:['<'], GREATER_THAN:['>'], BACKSLASH:['\\'],
+      KP_SLASH:['KP /'], MINUS:['−'], UNDER:['_'], LEFT_ARROW:['←'], RIGHT_ARROW:['→'], DOWN:['↓'], UP:['↑'],
+      PAGE_DOWN:['PgDn'], PAGE_UP:['PgUp'], PRINTSCREEN:['PrtSc'], C_AC_PASTE:['Paste','HID'], CAPS:['Caps'],
+      DELETE:['Del'], C_VOL_DN:['Vol −'], C_VOL_UP:['Vol +'], C_MUTE:['Mute'], C_PREV:['Prev'],
+      C_PLAY_PAUSE:['Play'], C_NEXT:['Next']
+    };
+    const actions = {
+      '@language': {lines:['Lang','↔'], detail:'Same action as GUI+Space: toggle Colemak/QWERTY typing and forward GUI+Space to the OS. Assumes two sources starting in sync.'},
+      '@colemak': {lines:['CMK'], detail:'Select firmware Colemak only. The OS input source does not change.'},
+      '@qwerty': {lines:['QW'], detail:'Select firmware QWERTY passthrough only. The OS input source does not change.'},
+      '@mac-edit': {lines:['Mac','edit'], detail:'Toggle Ctrl/Command variants of the dedicated editing row. Plain modifier keys do not swap. Resets to Control mode after reboot.'}
+    };
+    const editKeys = {undo:'Z',cut:'X',copy:'C',paste:'V'};
+    const editNames = {undo:'Undo',cut:'Cut',copy:'Copy',paste:'Paste'};
+    function positionName(i) {
+      const p=data.geometry[i], left=p.col<=6;
+      const peers=data.geometry.filter(q=>q.row===p.row && (q.col<=6)===left).sort((a,b)=>a.x-b.x);
+      const slot=peers.indexOf(p)+1;
+      if (p.row===3) return (left?'Left':'Right')+' thumb '+slot;
+      return (left?'Left':'Right')+' row '+(p.row+1)+', key '+slot;
+    }
+    function baseLabel(code) {
+      if(words[code]) return words[code];
+      if(/^N\d$/.test(code)) return [code.slice(1)];
+      return [code];
+    }
+    function describe(binding) {
+      if(actions[binding]) return {...actions[binding], code:binding};
+      if(binding.startsWith('@edit:')) {
+        const name=binding.slice(6), mod=state.host==='mac'?'Cmd':'Ctrl';
+        return {lines:[editNames[name]],detail:mod+'+'+editKeys[name]+' · dedicated editing shortcut',code:'&kp '+(state.host==='mac'?'LG':'LC')+'('+editKeys[name]+')'};
+      }
+      if(binding==='&trans') return {lines:['▽'],detail:'Transparent: inherit the next active layer',code:binding};
+      if(binding.startsWith('&kp ')) {
+        const code=binding.slice(4), m=code.match(/^(LC|LG|LA|LS)\((.+)\)$/);
+        if(m) return {lines:[{LC:'Ctrl',LG:'Cmd',LA:'Alt',LS:'Shift'}[m[1]],...baseLabel(m[2])],detail:binding,code:binding};
+        return {lines:baseLabel(code),detail:binding,code:binding};
+      }
+      const layer=binding.match(/^&(mo|tog) (\d+)$/);
+      if(layer) return {lines:[layer[1]==='mo'?'Hold':'Tgl',layer[2]],detail:(layer[1]==='mo'?'Hold layer ':'Toggle layer ')+layer[2],code:binding};
+      const tap=binding.match(/^&mt (\w+) (\w+)$/);
+      if(tap) return {lines:[...baseLabel(tap[2]),...baseLabel(tap[1])],detail:'Tap '+tap[2]+'; hold '+tap[1],code:binding};
+      if(binding.startsWith('&mkp ')) return {lines:['M'+binding.slice(7)],detail:binding,code:binding};
+      if(binding.startsWith('&mmv ')) return {lines:['Mouse',{MOVE_LEFT:'←',MOVE_RIGHT:'→',MOVE_UP:'↑',MOVE_DOWN:'↓'}[binding.slice(5)]],detail:binding,code:binding};
+      if(binding.startsWith('&msc ')) return {lines:['Wheel',{SCRL_LEFT:'←',SCRL_RIGHT:'→',SCRL_UP:'↑',SCRL_DOWN:'↓'}[binding.slice(5)]],detail:binding,code:binding};
+      if(binding.startsWith('&bt BT_SEL ')) return {lines:['BT '+binding.slice(11)],detail:binding,code:binding};
+      const misc={'&bt BT_CLR':['BT','clear'],'&out OUT_BLE':['BLE'],'&out OUT_USB':['USB'],'&bootloader':['Boot'],'&studio_unlock':['ZMK','open']};
+      return {lines:misc[binding]||[binding],detail:binding,code:binding};
+    }
+    function resolve(i, current=false) {
+      const layers=current?data.current:data.draft;
+      const layer=current?data.currentForDraft[state.layer]:state.layer;
+      const typing=current?0:state.base;
+      const game=current?4:5, gameNumbers=current?5:6;
+      let order=[layer];
+      if(layer===gameNumbers) order.push(game);
+      if(layer!==typing && typing!==0 && !current) order.push(typing);
+      if(!order.includes(0)) order.push(0);
+      for(const index of order) {
+        const binding=layers[index].bindings[i];
+        if(binding!=='&trans') return {binding,from:index,inherited:index!==layer,explicit:layers[layer].bindings[i]};
+      }
+      return {binding:'&trans',from:0,inherited:true,explicit:'&trans'};
+    }
+    function info(i) {
+      const now=resolve(i,state.current), old=resolve(i,true);
+      const description=describe(now.binding);
+      return {now,old,description,changed:!state.current && (now.explicit!==old.explicit || description.code!==describe(old.binding).code)};
+    }
+    function node(tag,attrs={},text=null) {
+      const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+      Object.entries(attrs).forEach(([key,value])=>e.setAttribute(key,value));
+      if(text!==null) e.textContent=text;
+      return e;
+    }
+    function drawHalf(side) {
+      const svg=root.querySelector('#i44-'+side), width=svg.parentElement.clientWidth || 320;
+      const unit=width/7.6, height=unit*5.2, origin=side==='left'?0:8;
+      svg.setAttribute('viewBox','0 0 '+width+' '+height);
+      svg.setAttribute('height',height);
+      svg.replaceChildren(node('title',{},side==='left'?'Left half':'Right half'));
+      data.geometry.forEach((p,i)=>{
+        if((p.col<=6)!==(side==='left')) return;
+        const {now,description,changed}=info(i), size=unit*.87;
+        const group=node('g',{transform:'translate('+((p.x-origin+.15)*unit)+' '+((p.y+.15)*unit)+') rotate('+(p.r||0)+')'});
+        const rect=node('rect',{width:size,height:size,rx:5,class:'kb-key cursor-interaction'+(now.inherited?' inherited':'')+(changed?' changed':'')+(i===state.key?' selected':''),'data-tooltip':positionName(i)+' · '+description.lines.join(' ')+' · '+description.detail});
+        rect.addEventListener('click',()=>{state.key=i;render();persist();});
+        group.appendChild(rect);
+        const step=13, lines=description.lines;
+        lines.forEach((line,j)=>group.appendChild(node('text',{x:size/2,y:size/2+(j-(lines.length-1)/2)*step,class:'kb-label text-small'},line)));
+        svg.appendChild(group);
+      });
+    }
+    function render() {
+      controls.layer.value=state.layer; controls.base.value=state.base; controls.host.value=state.host; controls.current.checked=state.current;
+      controls.base.disabled=state.current || state.layer<2;
+      controls.host.disabled=state.current;
+      controls.key.replaceChildren(...data.geometry.map((p,i)=>{
+        const option=document.createElement('option'); option.value=i;
+        option.textContent=positionName(i)+' — '+info(i).description.lines.join(' ');
+        return option;
+      }));
+      controls.key.value=state.key;
+      drawHalf('left'); drawHalf('right');
+      const {now,old,description}=info(state.key);
+      root.querySelector('#i44-detail').textContent=positionName(state.key)+' · '+description.lines.join(' ')+' · '+(now.inherited?'inherited from layer '+now.from:'explicit binding')+(state.current?'':' · original firmware: '+describe(old.binding).lines.join(' '));
+      root.querySelector('#i44-binding').textContent=description.code.startsWith('@')?description.detail:description.code+(now.explicit==='&trans'?' (transparent here)':'');
+    }
+    function persist() {
+      window.openai?.setWidgetState?.({modelContent:{...state},privateContent:null})?.catch(()=>{});
+    }
+    for(const key of ['layer','base','host','key']) controls[key].addEventListener('change',()=>{
+      state[key]=key==='host'?controls[key].value:Number(controls[key].value); render();persist();
+    });
+    controls.current.addEventListener('change',()=>{state.current=controls.current.checked;render();persist();});
+    window.addEventListener('openai:set_globals',event=>{
+      const next=event.detail?.globals?.widgetState?.modelContent;
+      if(!next) return;
+      if(Number.isInteger(next.layer)&&next.layer>=0&&next.layer<7) state.layer=next.layer;
+      if(next.base===0||next.base===1) state.base=next.base;
+      if(next.host==='pc'||next.host==='mac') state.host=next.host;
+      if(typeof next.current==='boolean') state.current=next.current;
+      if(Number.isInteger(next.key)&&next.key>=0&&next.key<44) state.key=next.key;
+      render();
+    });
+    new ResizeObserver(()=>{drawHalf('left');drawHalf('right');}).observe(root.querySelector('.kb-halves'));
+    render();
+  })();
+  </script>
+</div>

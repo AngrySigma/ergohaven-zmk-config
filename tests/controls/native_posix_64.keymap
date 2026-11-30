@@ -1,0 +1,82 @@
+#include <dt-bindings/zmk/kscan_mock.h>
+#include "../../config/imperial44-controls.dtsi"
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        colemak {
+            bindings = <
+                &kp LGUI &language_space &language_both &qwerty_only 1 &colemak_only 1 &mac_edit
+                &edit_copy &edit_cut &edit_paste &edit_undo &kp LCTRL &kp A
+            >;
+        };
+
+        qwerty {
+            bindings = <
+                &kp LGUI &language_space &language_both &qwerty_only 1 &colemak_only 1 &mac_edit
+                &edit_copy &edit_cut &edit_paste &edit_undo &kp LCTRL &kp B
+            >;
+        };
+    };
+};
+
+&kscan {
+    rows = <2>;
+    columns = <6>;
+    events = <
+        /* Ordinary Space does not switch the firmware layer. */
+        ZMK_MOCK_PRESS(0,1,50) ZMK_MOCK_RELEASE(0,1,50)
+        ZMK_MOCK_PRESS(1,5,50) ZMK_MOCK_RELEASE(1,5,50)
+
+        /* Ctrl+GUI+Space is an ordinary host chord, not a language gesture. */
+        ZMK_MOCK_PRESS(1,4,50) ZMK_MOCK_PRESS(0,0,50)
+        ZMK_MOCK_PRESS(0,1,100) ZMK_MOCK_RELEASE(0,1,50)
+        ZMK_MOCK_RELEASE(0,0,50) ZMK_MOCK_RELEASE(1,4,50)
+        ZMK_MOCK_PRESS(1,5,50) ZMK_MOCK_RELEASE(1,5,50)
+
+        /* GUI+Space switches once even while Space is held. */
+        ZMK_MOCK_PRESS(0,0,50)
+        ZMK_MOCK_PRESS(0,1,200)
+        ZMK_MOCK_RELEASE(0,0,50) ZMK_MOCK_RELEASE(0,1,50)
+        ZMK_MOCK_PRESS(1,5,50) ZMK_MOCK_RELEASE(1,5,50)
+
+        /* Language button returns to Colemak, also emits one GUI+Space. */
+        ZMK_MOCK_PRESS(0,2,200) ZMK_MOCK_RELEASE(0,2,50)
+        ZMK_MOCK_PRESS(1,5,50) ZMK_MOCK_RELEASE(1,5,50)
+
+        /* Manual selectors are idempotent and do not send OS language keys. */
+        ZMK_MOCK_PRESS(0,3,50) ZMK_MOCK_RELEASE(0,3,50)
+        ZMK_MOCK_PRESS(0,3,50) ZMK_MOCK_RELEASE(0,3,50)
+        ZMK_MOCK_PRESS(1,5,50) ZMK_MOCK_RELEASE(1,5,50)
+        ZMK_MOCK_PRESS(0,4,50) ZMK_MOCK_RELEASE(0,4,50)
+        ZMK_MOCK_PRESS(0,4,50) ZMK_MOCK_RELEASE(0,4,50)
+        ZMK_MOCK_PRESS(1,5,50) ZMK_MOCK_RELEASE(1,5,50)
+
+        /* All four editing shortcuts start in Control mode. */
+        ZMK_MOCK_PRESS(1,0,50) ZMK_MOCK_RELEASE(1,0,50)
+        ZMK_MOCK_PRESS(1,1,50) ZMK_MOCK_RELEASE(1,1,50)
+        ZMK_MOCK_PRESS(1,2,50) ZMK_MOCK_RELEASE(1,2,50)
+        ZMK_MOCK_PRESS(1,3,50) ZMK_MOCK_RELEASE(1,3,50)
+
+        /* Mac mode applies to all four; typing-layer changes preserve it. */
+        ZMK_MOCK_PRESS(0,5,50) ZMK_MOCK_RELEASE(0,5,50)
+        ZMK_MOCK_PRESS(0,3,50) ZMK_MOCK_RELEASE(0,3,50)
+        ZMK_MOCK_PRESS(1,0,50) ZMK_MOCK_RELEASE(1,0,50)
+        ZMK_MOCK_PRESS(1,1,50) ZMK_MOCK_RELEASE(1,1,50)
+        ZMK_MOCK_PRESS(1,2,50) ZMK_MOCK_RELEASE(1,2,50)
+        ZMK_MOCK_PRESS(1,3,50) ZMK_MOCK_RELEASE(1,3,50)
+
+        /* Toggling mode while Copy is held must release the original modifier. */
+        ZMK_MOCK_PRESS(1,0,50)
+        ZMK_MOCK_PRESS(0,5,50) ZMK_MOCK_RELEASE(0,5,50)
+        ZMK_MOCK_RELEASE(1,0,50)
+        ZMK_MOCK_PRESS(1,0,50) ZMK_MOCK_RELEASE(1,0,50)
+
+        /* Literal Ctrl remains Ctrl even with Mac editing mode on. */
+        ZMK_MOCK_PRESS(0,5,50) ZMK_MOCK_RELEASE(0,5,50)
+        ZMK_MOCK_PRESS(1,4,50)
+        ZMK_MOCK_PRESS(1,5,50) ZMK_MOCK_RELEASE(1,5,50)
+        ZMK_MOCK_RELEASE(1,4,50)
+    >;
+};
